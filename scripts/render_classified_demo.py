@@ -33,6 +33,16 @@ def _rounded_panel(frame: np.ndarray, start: tuple[int, int], end: tuple[int, in
     cv2.addWeighted(overlay, 0.82, frame, 0.18, 0, frame)
 
 
+POSE_NAMES = {
+    "adho_mukha_svanasana": "DOWNWARD DOG",
+    "balasana": "CHILD'S POSE",
+    "bhujangasana": "COBRA",
+    "marjaryasana": "CAT",
+    "tadasana": "MOUNTAIN POSE",
+    "virabhadrasana_i": "WARRIOR I",
+    "virabhadrasana_ii": "WARRIOR II",
+    "vrksasana": "TREE POSE",
+}
 FACE_POINTS = set(range(1, 11))  # eyes, ears and mouth; the nose (0) stays as the head point
 
 
@@ -152,7 +162,7 @@ def render(input_path: Path, output_path: Path, start: float, duration: float,
                         for name, probability in probabilities.items()
                     }
                 top_label, confidence = max(smoothed.items(), key=lambda item: item[1])
-                label = "TREE POSE" if top_label == "vrksasana" and confidence >= 0.45 else "FINDING POSE"
+                label = POSE_NAMES.get(top_label, "FINDING POSE") if confidence >= 0.45 else "FINDING POSE"
                 drawn = landmarks.copy()
                 if point_filter is not None:
                     drawn[:, :2] = point_filter(landmarks[:, :2].astype(float))
