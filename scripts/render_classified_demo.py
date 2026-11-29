@@ -19,15 +19,17 @@ from backend.app.features import extract_features
 from backend.app.pose_estimator import PoseEstimator
 
 
-PINK = (136, 95, 249)
-LILAC = (230, 202, 214)
-WHITE = (250, 246, 251)
-PLUM = (55, 41, 48)
+# BGR colours from the v4 brand palette: gold #d49a1f, sage #d5dcc1, cream #fbfaf5, ink #25301a.
+GOLD = (31, 154, 212)
+SAGE = (193, 220, 213)
+WHITE = (245, 250, 251)
+INK = (26, 48, 37)
+OLIVE = (47, 107, 85)
 
 
 def _rounded_panel(frame: np.ndarray, start: tuple[int, int], end: tuple[int, int]) -> None:
     overlay = frame.copy()
-    cv2.rectangle(overlay, start, end, PLUM, -1, cv2.LINE_AA)
+    cv2.rectangle(overlay, start, end, INK, -1, cv2.LINE_AA)
     cv2.addWeighted(overlay, 0.82, frame, 0.18, 0, frame)
 
 
@@ -38,29 +40,29 @@ def _draw_skeleton(frame: np.ndarray, landmarks: np.ndarray) -> None:
     for start, end in mp.solutions.pose.POSE_CONNECTIONS:
         if landmarks[start, 3] < 0.55 or landmarks[end, 3] < 0.55:
             continue
-        cv2.line(frame, points[start], points[end], PLUM, 8, cv2.LINE_AA)
-        cv2.line(frame, points[start], points[end], PINK, 4, cv2.LINE_AA)
+        cv2.line(frame, points[start], points[end], INK, 8, cv2.LINE_AA)
+        cv2.line(frame, points[start], points[end], GOLD, 4, cv2.LINE_AA)
 
     for index, point in enumerate(points):
         if landmarks[index, 3] < 0.55:
             continue
-        cv2.circle(frame, point, 6, PLUM, -1, cv2.LINE_AA)
-        cv2.circle(frame, point, 3, LILAC, -1, cv2.LINE_AA)
+        cv2.circle(frame, point, 6, INK, -1, cv2.LINE_AA)
+        cv2.circle(frame, point, 3, SAGE, -1, cv2.LINE_AA)
 
 
 def _draw_status(frame: np.ndarray, label: str, confidence: float) -> None:
     _rounded_panel(frame, (38, 34), (460, 235))
-    cv2.circle(frame, (66, 65), 8, PINK, -1, cv2.LINE_AA)
+    cv2.circle(frame, (66, 65), 8, GOLD, -1, cv2.LINE_AA)
     cv2.putText(frame, "LIVE CLASSIFIER", (88, 73), cv2.FONT_HERSHEY_DUPLEX,
                 0.68, WHITE, 1, cv2.LINE_AA)
     cv2.putText(frame, label, (58, 145), cv2.FONT_HERSHEY_DUPLEX,
                 1.45, WHITE, 3, cv2.LINE_AA)
     cv2.putText(frame, f"CONFIDENCE  {confidence:.0%}", (58, 184),
-                cv2.FONT_HERSHEY_DUPLEX, 0.66, LILAC, 1, cv2.LINE_AA)
+                cv2.FONT_HERSHEY_DUPLEX, 0.66, SAGE, 1, cv2.LINE_AA)
 
-    cv2.rectangle(frame, (58, 205), (425, 217), (88, 67, 95), -1, cv2.LINE_AA)
+    cv2.rectangle(frame, (58, 205), (425, 217), OLIVE, -1, cv2.LINE_AA)
     bar_end = 58 + round(367 * min(max(confidence, 0.0), 1.0))
-    cv2.rectangle(frame, (58, 205), (bar_end, 217), PINK, -1, cv2.LINE_AA)
+    cv2.rectangle(frame, (58, 205), (bar_end, 217), GOLD, -1, cv2.LINE_AA)
 
     _rounded_panel(frame, (38, frame.shape[0] - 85), (370, frame.shape[0] - 30))
     cv2.putText(frame, "33 LANDMARKS TRACKED", (58, frame.shape[0] - 49),
