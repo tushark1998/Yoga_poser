@@ -46,26 +46,14 @@ const tour = [
   {
     id: 'range', tab: 'Range app', title: 'Your mobility, measured every day', badge: 'App in design · beta 2027',
     features: [
-      { title: 'Mobility score', copy: 'One 0–100 number for how well you move, plus balance and form quality.' },
-      { title: "Today's workout", copy: 'A short session built from your scores. One tap starts it on the TV.' },
-      { title: 'Mobility Check', copy: 'A 5-minute camera test measures key joint ranges and shows what is tight.' },
-      { title: 'Progress over time', copy: 'Watch your range improve week by week. The plan steps up as you do.' },
+      { title: 'Mobility score', copy: 'One 0–100 score for how well you move, with balance, form and your streak.' },
+      { title: 'Body Radar', copy: 'Flags joints under strain, such as a limited left hip, and adds focus to today.' },
+      { title: 'Range over time', copy: 'Joint angles tracked week by week, so you see your hip range climb.' },
+      { title: 'Auralys Coach', copy: 'Say what feels tight and today\'s plan is rebuilt around it.' },
     ],
-    media: { kind: 'phones', images: [
-      { src: 'app-today', alt: "Range app today screen with a mobility score of 74 and today's session" },
-      { src: 'app-check', alt: 'Mobility Check results showing measured joint ranges against healthy targets' },
-    ] },
-  },
-  {
-    id: 'focus', tab: 'Body focus', title: 'Choose exactly what you want to work on', badge: 'App in design · beta 2027',
-    features: [
-      { title: 'Tap the body map', copy: 'Hips, back, shoulders, hamstrings, neck or ankles, front or back.' },
-      { title: 'Set a goal', copy: 'Ease stiffness, move better for sport, or rebuild strength after an injury.' },
-      { title: 'Diagnosis built in', copy: 'The Mobility Check flags limited areas and pre-selects them for you.' },
-      { title: 'A plan around you', copy: 'Range builds your weekly programme and adjusts it every session.' },
-    ],
-    media: { kind: 'phones', images: [
-      { src: 'app-body-focus', alt: 'Body focus screen with a tappable body map and selected focus areas' },
+    media: { kind: 'screens', images: [
+      { src: 'app-screens-light', theme: 'Light', alt: 'Five Range app screens in light mode: hip mobility chart, Body Radar, Today with a mobility score of 74, hip range progress and Auralys Coach' },
+      { src: 'app-screens-dark', theme: 'Dark', alt: 'The same five Range app screens in dark mode' },
     ] },
   },
   {
@@ -194,7 +182,10 @@ function SectionHead({ kicker, title, children, center = false }) {
 
 function ProductTour() {
   const [active, setActive] = useState(tour[0].id)
+  const [theme, setTheme] = useState('Light')
   const item = tour.find((t) => t.id === active)
+  const screens = item.media.kind === 'screens'
+  const images = screens ? item.media.images.filter((img) => img.theme === theme) : item.media.images
 
   return (
     <div className="tour" data-reveal>
@@ -206,7 +197,7 @@ function ProductTour() {
           </button>
         ))}
       </div>
-      <div className="tour-panel" id="tour-panel" role="tabpanel" aria-labelledby={`tab-${item.id}`} key={item.id}>
+      <div className={`tour-panel ${screens ? 'tour-panel-wide' : ''}`} id="tour-panel" role="tabpanel" aria-labelledby={`tab-${item.id}`} key={item.id}>
         <div className="tour-copy">
           <h3>{item.title}</h3>
           <ul className="feature-list">
@@ -218,7 +209,14 @@ function ProductTour() {
         </div>
         <figure className={`tour-media tour-media-${item.media.kind}`}>
           <div className="tour-media-frame">
-            {item.media.images.map((img) => (
+            {screens && (
+              <div className="theme-toggle" role="group" aria-label="App theme">
+                {item.media.images.map((img) => (
+                  <button key={img.theme} type="button" aria-pressed={img.theme === theme} onClick={() => setTheme(img.theme)}>{img.theme}</button>
+                ))}
+              </div>
+            )}
+            {images.map((img) => (
               <img key={img.src} src={`/media/${img.src}.webp`} alt={img.alt} />
             ))}
           </div>
@@ -276,7 +274,7 @@ export default function App() {
     <div className="site-shell">
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Auralys home">
-          <img className="brand-mark" src="/media/auralys-mark.svg" alt="" width="44" height="36" />
+          <img className="brand-mark" src="/media/auralys-mark-dog.svg" alt="" width="44" height="34" />
           <img src="/media/wordmark-olive.webp" alt="Auralys" width="140" height="23" />
         </a>
         <nav className="nav-links" aria-label="Main navigation">
@@ -514,7 +512,7 @@ export default function App() {
 
       <footer className="site-footer section-wrap">
         <a className="brand" href="#top" aria-label="Auralys home">
-          <img className="brand-mark" src="/media/auralys-mark.svg" alt="" width="36" height="29" />
+          <img className="brand-mark" src="/media/auralys-mark-dog.svg" alt="" width="36" height="27" />
           <img src="/media/wordmark-olive.webp" alt="Auralys" width="110" height="18" />
         </a>
         <p>Auralys Range app · Auralys Lens TV camera · HKSTP 2026</p>
