@@ -86,7 +86,8 @@ p { text-wrap: pretty; }
 .proof-strip span { display: block; margin-top: 6px; color: var(--sage); font-size: 13px; line-height: 1.45; }
 
 /* Full-width colour bands break up the page. */
-section.band { padding-bottom: 110px; background: var(--band-bg); box-shadow: 0 0 0 100vmax var(--band-bg); clip-path: inset(0 -100vmax); }
+section.band { margin-top: 110px; padding-bottom: 110px; background: var(--band-bg); box-shadow: 0 0 0 100vmax var(--band-bg); clip-path: inset(0 -100vmax); }
+section.band + section.band { margin-top: 0; }
 .band-sage { --band-bg: var(--band-sage); }
 .band-warm { --band-bg: var(--band-warm); }
 .band-dark { --band-bg: var(--band-dark); color: var(--white); }
@@ -342,7 +343,8 @@ section.band { padding-bottom: 110px; background: var(--band-bg); box-shadow: 0 
   .hero-lede { font-size: 16px; }
   .hero-actions { flex-direction: column; align-items: flex-start; gap: 20px; }
   .hero-pill { display: none; }
-  section.band { padding-bottom: 80px; }
+  section.band { margin-top: 80px; padding-bottom: 80px; }
+  section.band + section.band { margin-top: 0; }
   .proof-strip li { padding-inline: 14px; }
   .problem, .solution, .studio, .product, .technology, .business, .roadmap, .team { padding-top: 80px; }
   .stat-line { grid-template-columns: 1fr; gap: 22px; }

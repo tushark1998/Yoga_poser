@@ -348,7 +348,7 @@ export default function App() {
 
         <section className="solution section-wrap" id="solution">
           <figure className="solution-media" data-reveal>
-            <img src="/media/home-yoga-tv.webp" alt="A woman holding a side plank on a yoga mat in a bright living room, with a wall-mounted TV behind her" width="1600" height="1068" loading="lazy" />
+            <img src="/media/home-tv-side-plank-v4.webp" alt="A woman holding a side plank in a bright living room while the TV shows her side plank as an Auralys session with body-line angle and form score, and the Auralys Lens sits on the console below (concept)" width="1600" height="1068" loading="lazy" />
           </figure>
           <div>
             <SectionHead kicker="Our solution" title="A mobility coach that sees you move" />
