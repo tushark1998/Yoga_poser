@@ -27,4 +27,24 @@ backend/.venv/bin/python -m pip install \
 step "Installing frontend dependencies"
 npm --prefix frontend ci --prefer-offline --no-audit --no-fund
 
+step "Installing Playwright Chromium for browser checks"
+# Downloads to ~/.cache/ms-playwright and skips when this Playwright version's browser is present.
+(cd frontend && npx --no-install playwright install chromium)
+
+step "Recording orb browser tooling for agents"
+mkdir -p "$HOME/.config/amp"
+guidance_marker="<!-- yoga_poser orb browser tooling -->"
+if ! grep -Fqx "$guidance_marker" "$HOME/.config/amp/AGENTS.md" 2>/dev/null; then
+  cat >> "$HOME/.config/amp/AGENTS.md" <<EOF
+
+$guidance_marker
+# Browser tooling in this orb
+
+- Playwright (pinned in frontend/package.json) and its Chromium are installed by .agents/setup; browsers live in ~/.cache/ms-playwright.
+- Run Playwright scripts from frontend/ (or with NODE_PATH=$repo_root/frontend/node_modules) so \`import { chromium } from 'playwright'\` resolves.
+- agent-browser and Chrome for Testing are also preinstalled.
+- The landing page sets \`scroll-behavior: smooth\`; inject \`html{scroll-behavior:auto!important}\` before element screenshots so captures are not taken mid-scroll.
+EOF
+fi
+
 step "Orb setup complete"
