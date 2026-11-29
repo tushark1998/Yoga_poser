@@ -33,21 +33,53 @@ def _rounded_panel(frame: np.ndarray, start: tuple[int, int], end: tuple[int, in
     cv2.addWeighted(overlay, 0.82, frame, 0.18, 0, frame)
 
 
-def _draw_skeleton(frame: np.ndarray, landmarks: np.ndarray) -> None:
+FACE_POINTS = set(range(1, 11))  # eyes, ears and mouth; the nose (0) stays as the head point
+
+
+def _draw_skeleton(frame: np.ndarray, landmarks: np.ndarray, hide_face: bool = False) -> None:
     height, width = frame.shape[:2]
     points = [(int(point[0] * width), int(point[1] * height)) for point in landmarks]
+    hidden = FACE_POINTS if hide_face else set()
 
     for start, end in mp.solutions.pose.POSE_CONNECTIONS:
+        if start in hidden or end in hidden:
+            continue
         if landmarks[start, 3] < 0.55 or landmarks[end, 3] < 0.55:
             continue
         cv2.line(frame, points[start], points[end], INK, 8, cv2.LINE_AA)
         cv2.line(frame, points[start], points[end], GOLD, 4, cv2.LINE_AA)
 
     for index, point in enumerate(points):
-        if landmarks[index, 3] < 0.55:
+        if index in hidden or landmarks[index, 3] < 0.55:
             continue
         cv2.circle(frame, point, 6, INK, -1, cv2.LINE_AA)
         cv2.circle(frame, point, 3, SAGE, -1, cv2.LINE_AA)
+
+
+class _OneEuroFilter:
+    """Smooths landmark positions for drawing: steady when still, responsive when moving."""
+
+    def __init__(self, fps: float, min_cutoff: float = 0.3, beta: float = 2.0, d_cutoff: float = 1.0) -> None:
+        self.dt = 1.0 / fps
+        self.min_cutoff, self.beta, self.d_cutoff = min_cutoff, beta, d_cutoff
+        self.value: np.ndarray | None = None
+        self.derivative: np.ndarray | None = None
+
+    def _alpha(self, cutoff: np.ndarray | float) -> np.ndarray | float:
+        tau = 1.0 / (2 * np.pi * cutoff)
+        return 1.0 / (1.0 + tau / self.dt)
+
+    def __call__(self, value: np.ndarray) -> np.ndarray:
+        if self.value is None:
+            self.value, self.derivative = value.copy(), np.zeros_like(value)
+            return value
+        derivative = (value - self.value) / self.dt
+        a_d = self._alpha(self.d_cutoff)
+        self.derivative = a_d * derivative + (1 - a_d) * self.derivative
+        cutoff = self.min_cutoff + self.beta * np.abs(self.derivative)
+        a = self._alpha(cutoff)
+        self.value = a * value + (1 - a) * self.value
+        return self.value
 
 
 def _draw_status(frame: np.ndarray, label: str, confidence: float) -> None:
@@ -70,7 +102,7 @@ def _draw_status(frame: np.ndarray, label: str, confidence: float) -> None:
 
 
 def render(input_path: Path, output_path: Path, start: float, duration: float,
-           width: int) -> None:
+           width: int, skeleton_only: bool = False, smooth: bool = False) -> None:
     capture = cv2.VideoCapture(str(input_path))
     if not capture.isOpened():
         raise RuntimeError(f"Could not open {input_path}")
@@ -97,6 +129,9 @@ def render(input_path: Path, output_path: Path, start: float, duration: float,
         raise RuntimeError("The default classifier model is unavailable")
 
     smoothed: dict[str, float] | None = None
+    # Only the drawn skeleton is smoothed; the classifier always sees the raw landmarks.
+    point_filter = _OneEuroFilter(fps) if smooth else None
+    visibility: np.ndarray | None = None
     written = 0
     try:
         while written < frame_limit:
@@ -118,11 +153,18 @@ def render(input_path: Path, output_path: Path, start: float, duration: float,
                     }
                 top_label, confidence = max(smoothed.items(), key=lambda item: item[1])
                 label = "TREE POSE" if top_label == "vrksasana" and confidence >= 0.45 else "FINDING POSE"
-                _draw_skeleton(frame, landmarks)
+                drawn = landmarks.copy()
+                if point_filter is not None:
+                    drawn[:, :2] = point_filter(landmarks[:, :2].astype(float))
+                    # Ease visibility too, so joints near the threshold do not flicker on and off.
+                    visibility = landmarks[:, 3] if visibility is None else 0.7 * visibility + 0.3 * landmarks[:, 3]
+                    drawn[:, 3] = visibility
+                _draw_skeleton(frame, drawn, hide_face=smooth)
             else:
                 label, confidence = "FINDING POSE", 0.0
 
-            _draw_status(frame, label, confidence)
+            if not skeleton_only:
+                _draw_status(frame, label, confidence)
             assert encoder.stdin is not None
             encoder.stdin.write(frame.tobytes())
             written += 1
@@ -145,8 +187,13 @@ def main() -> None:
     parser.add_argument("--start", type=float, default=2.5)
     parser.add_argument("--duration", type=float, default=9.0)
     parser.add_argument("--width", type=int, default=960)
+    parser.add_argument("--skeleton-only", action="store_true",
+                        help="Draw only the pose skeleton, without the status panels")
+    parser.add_argument("--smooth", action="store_true",
+                        help="Smooth the drawn skeleton over time and hide the noisy face points")
     args = parser.parse_args()
-    render(args.input, args.output, args.start, args.duration, args.width)
+    render(args.input, args.output, args.start, args.duration, args.width, args.skeleton_only,
+           args.smooth)
 
 
 if __name__ == "__main__":
