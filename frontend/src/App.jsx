@@ -276,7 +276,7 @@ export default function App() {
     <div className="site-shell">
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Auralys home">
-          <img className="brand-mark" src="/media/auralys-mark-clean.png" alt="" width="44" height="36" />
+          <img className="brand-mark" src="/media/auralys-mark.svg" alt="" width="44" height="36" />
           <img src="/media/wordmark-olive.webp" alt="Auralys" width="140" height="23" />
         </a>
         <nav className="nav-links" aria-label="Main navigation">
@@ -514,7 +514,7 @@ export default function App() {
 
       <footer className="site-footer section-wrap">
         <a className="brand" href="#top" aria-label="Auralys home">
-          <img className="brand-mark" src="/media/auralys-mark-clean.png" alt="" width="36" height="29" />
+          <img className="brand-mark" src="/media/auralys-mark.svg" alt="" width="36" height="29" />
           <img src="/media/wordmark-olive.webp" alt="Auralys" width="110" height="18" />
         </a>
         <p>Auralys Range app · Auralys Lens TV camera · HKSTP 2026</p>
