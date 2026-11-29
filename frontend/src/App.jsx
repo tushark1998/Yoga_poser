@@ -9,22 +9,30 @@ import FeedbackBanner from './components/FeedbackBanner'
 import SessionStats from './components/SessionStats'
 import PosePicker from './components/PosePicker'
 
-const worldStats = [
-  { value: '1.71B', label: 'people live with musculoskeletal conditions' },
-  { value: '619M', label: 'have low back pain, rising to 843M by 2050', accent: true },
-  { value: 'US$134.5B', label: 'spent on back and neck pain in the US each year' },
+const proofPoints = [
+  { value: '90.7%', label: 'pose recognition on our first 8 poses' },
+  { value: 'Live', label: 'web demo you can try on this page' },
+  { value: 'On device', label: 'video never leaves your home' },
+  { value: 'Q1 2027', label: 'Lens prototype; CAD and compute chosen' },
 ]
 
-const hkStats = [
-  { value: '21.5%', label: 'had low back pain in the past 30 days' },
-  { value: '33 weeks', label: 'wait for a routine public physio appointment', accent: true },
-  { value: 'HK$850–1,500', label: 'for a single private physio session' },
+const stats = [
+  { region: 'Worldwide', items: [
+    { value: '1.71B', label: 'people live with musculoskeletal conditions' },
+    { value: '619M', label: 'have low back pain, rising to 843M by 2050', accent: true },
+    { value: 'US$134.5B', label: 'spent on back and neck pain in the US each year' },
+  ] },
+  { region: 'Hong Kong', items: [
+    { value: '21.5%', label: 'had low back pain in the past 30 days' },
+    { value: '33 weeks', label: 'wait for a routine public physio appointment', accent: true },
+    { value: 'HK$850–1,500', label: 'for a single private physio session' },
+  ] },
 ]
 
-const solution = [
-  { kicker: 'The camera', title: 'Auralys Lens', copy: 'Sits under your TV and tracks 33 points on your body while you move. All AI runs on the device.' },
-  { kicker: 'The app', title: 'Auralys Range', copy: 'Your mobility score, a body map to pick focus areas, a 5-minute Mobility Check and your progress.' },
-  { kicker: 'On your TV', title: 'Guided sessions', copy: 'Short daily mobility routines with live form cues, rep counting and joint angles on screen.' },
+const components = [
+  { title: 'Auralys Lens', kicker: 'The camera', copy: 'Sits under your TV and tracks 33 points on your body while you move. All AI runs on the device.' },
+  { title: 'Auralys Range', kicker: 'The app', copy: 'Your mobility score, a body map to pick focus areas, a 5-minute Mobility Check and your progress.' },
+  { title: 'Guided sessions', kicker: 'On your TV', copy: 'Short daily mobility routines with live form cues, rep counting and joint angles on screen.' },
 ]
 
 const loop = [
@@ -34,27 +42,56 @@ const loop = [
   { title: 'Track', copy: 'see your score rise' },
 ]
 
-const appFeatures = [
-  { title: 'Mobility score', copy: 'One 0–100 number for how well you move, plus consistency, left–right balance and form quality.' },
-  { title: "Today's workout", copy: 'A short session built from your scores. One tap starts it on the TV.' },
-  { title: 'Mobility Check', copy: 'A 5-minute camera test measures key joint ranges and shows which muscles are tight.' },
-  { title: 'Progress over time', copy: 'Watch your range improve week by week. The plan steps up as you do.' },
-]
-
-const focusFeatures = [
-  { title: 'Tap the body map', copy: 'Select hips, back, shoulders, hamstrings, neck or ankles, front or back.' },
-  { title: 'Set a goal', copy: 'Ease stiffness, move better for sport, or rebuild strength after an injury.' },
-  { title: 'Diagnosis built in', copy: 'The Mobility Check flags tight or limited areas and pre-selects them for you.' },
-  { title: 'A plan around you', copy: 'Range builds your weekly programme around those areas and adjusts every session.' },
-]
-
-const trackingFeatures = [
-  { title: '33 body points', copy: 'Tracked live from 2 m away.' },
-  { title: 'Joint angles', copy: 'Hips, knees, shoulders and spine, every frame.' },
-  { title: 'Form cues', copy: 'On screen and by voice the moment form slips.' },
-  { title: 'Reps and holds', copy: 'Counted automatically.' },
-  { title: 'Left vs right', copy: 'Spots imbalances between sides.' },
-  { title: 'Private', copy: 'Video never leaves the device.' },
+const tour = [
+  {
+    id: 'range', tab: 'Range app', title: 'Your mobility, measured every day', badge: 'App in design · beta 2027',
+    features: [
+      { title: 'Mobility score', copy: 'One 0–100 number for how well you move, plus balance and form quality.' },
+      { title: "Today's workout", copy: 'A short session built from your scores. One tap starts it on the TV.' },
+      { title: 'Mobility Check', copy: 'A 5-minute camera test measures key joint ranges and shows what is tight.' },
+      { title: 'Progress over time', copy: 'Watch your range improve week by week. The plan steps up as you do.' },
+    ],
+    media: { kind: 'phones', images: [
+      { src: 'app-today', alt: "Range app today screen with a mobility score of 74 and today's session" },
+      { src: 'app-check', alt: 'Mobility Check results showing measured joint ranges against healthy targets' },
+    ] },
+  },
+  {
+    id: 'focus', tab: 'Body focus', title: 'Choose exactly what you want to work on', badge: 'App in design · beta 2027',
+    features: [
+      { title: 'Tap the body map', copy: 'Hips, back, shoulders, hamstrings, neck or ankles, front or back.' },
+      { title: 'Set a goal', copy: 'Ease stiffness, move better for sport, or rebuild strength after an injury.' },
+      { title: 'Diagnosis built in', copy: 'The Mobility Check flags limited areas and pre-selects them for you.' },
+      { title: 'A plan around you', copy: 'Range builds your weekly programme and adjusts it every session.' },
+    ],
+    media: { kind: 'phones', images: [
+      { src: 'app-body-focus', alt: 'Body focus screen with a tappable body map and selected focus areas' },
+    ] },
+  },
+  {
+    id: 'tv', tab: 'TV coaching', title: 'Real-time coaching on your TV', caption: 'Concept render of the TV session screen',
+    features: [
+      { title: '33 body points', copy: 'Tracked live from 2 m away.' },
+      { title: 'Joint angles', copy: 'Hips, knees, shoulders and spine, every frame.' },
+      { title: 'Form cues', copy: 'On screen and by voice the moment form slips.' },
+      { title: 'Reps, holds, left vs right', copy: 'Counted automatically, with imbalances flagged.' },
+    ],
+    media: { kind: 'wide', images: [
+      { src: 'tv-session', alt: 'Concept TV session screen tracking a low lunge with joint angles, form quality and a live cue' },
+    ] },
+  },
+  {
+    id: 'lens', tab: 'Lens camera', title: 'A camera that lives by your TV', caption: 'Concept render · prototype planned Q1 2027',
+    features: [
+      { title: 'Plugs into your TV', copy: 'One HDMI cable. About 5 × 9 × 8 cm.' },
+      { title: 'Sees your whole body', copy: 'Wide-angle camera, works from 2 m.' },
+      { title: 'Private by design', copy: 'AI runs on the device. Sliding privacy cover.' },
+      { title: 'Simple controls', copy: 'Start, pause and skip buttons on top.' },
+    ],
+    media: { kind: 'wide', images: [
+      { src: 'lens', alt: 'Concept render of the Auralys Lens camera, a grey ribbed box with an olive camera module' },
+    ] },
+  },
 ]
 
 const pipeline = [
@@ -72,25 +109,18 @@ const nextSteps = [
   'Optional phone as a second camera angle',
 ]
 
-const lensFeatures = [
-  { title: 'Plugs into your TV', copy: 'One HDMI cable. About 5 × 9 × 8 cm.' },
-  { title: 'Sees your whole body', copy: 'Wide-angle camera, works from 2 m.' },
-  { title: 'Private by design', copy: 'AI runs on the device. Sliding privacy cover.' },
-  { title: 'Simple controls', copy: 'Start, pause and skip buttons on top.' },
-]
-
 const phases = [
-  { when: 'Phase 1 · 2027', title: 'Home practice', copy: 'Adults who want reliable mobility practice at home: desk workers, gym-goers, runners, golfers.' },
-  { when: 'Phase 2 · 2028', title: 'Older adults', copy: 'Active ageing programmes, delivered with partner hospitals and physio clinics.', warm: true },
-  { when: 'Phase 3 · 2029', title: 'Injury recovery', copy: 'Guided rebuild movements at home after an injury, alongside clinician partners.' },
+  { when: 'Phase 1 · 2027', title: 'Home practice', copy: 'Desk workers, gym-goers, runners and golfers who want reliable mobility practice at home.' },
+  { when: 'Phase 2 · 2028', title: 'Older adults', copy: 'Active ageing programmes with partner hospitals and physio clinics.' },
+  { when: 'Phase 3 · 2029', title: 'Injury recovery', copy: 'Guided rebuild movements at home, alongside clinician partners.' },
 ]
 
 const roadmap = [
   { when: 'Q4 2026', what: 'Mobility score v1; 50 user interviews' },
-  { when: 'Q1 2027', what: 'Lens prototype; Body focus and Mobility Check in the app' },
+  { when: 'Q1 2027', what: 'Lens prototype; Body focus and Mobility Check' },
   { when: 'Q2 2027', what: 'Beta with home users; Kickstarter' },
   { when: 'Q3 2027', what: 'Consumer launch in Hong Kong' },
-  { when: '2028', what: 'Hospital and physio clinic partners for older adults', later: true },
+  { when: '2028', what: 'Hospital and physio partners for older adults', later: true },
   { when: '2029', what: 'At-home injury recovery programmes', later: true },
 ]
 
@@ -101,9 +131,60 @@ const team = [
   { name: 'Cindy Liu', role: 'Biomedical research', from: 'HKU Med · PhD', photo: 'team-cindy' },
 ]
 
-function SectionHead({ kicker, title, children }) {
+const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+// Fades sections in as they scroll into view.
+function useReveal() {
+  useEffect(() => {
+    const items = document.querySelectorAll('[data-reveal]')
+    if (!('IntersectionObserver' in window) || prefersReducedMotion()) return
+    document.documentElement.classList.add('reveal-ready')
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('is-visible')
+        observer.unobserve(entry.target)
+      })
+    }, { rootMargin: '0px 0px -8% 0px' })
+    items.forEach((item) => observer.observe(item))
+    return () => observer.disconnect()
+  }, [])
+}
+
+// Counts the leading number of a stat such as "US$134.5B" up from zero when it comes into view.
+function CountUp({ value }) {
+  const ref = useRef(null)
+  const match = value.match(/^([^\d]*)([\d.]+)(.*)$/)
+  const [shown, setShown] = useState(value)
+
+  useEffect(() => {
+    if (!match || !('IntersectionObserver' in window) || prefersReducedMotion()) return
+    const [, prefix, number, suffix] = match
+    const target = parseFloat(number)
+    const decimals = number.includes('.') ? number.split('.')[1].length : 0
+    let frame
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      const start = performance.now()
+      const tick = (now) => {
+        const t = Math.min((now - start) / 1400, 1)
+        const eased = 1 - Math.pow(1 - t, 3)
+        setShown(`${prefix}${(target * eased).toFixed(decimals)}${suffix}`)
+        if (t < 1) frame = requestAnimationFrame(tick)
+      }
+      frame = requestAnimationFrame(tick)
+    })
+    observer.observe(ref.current)
+    return () => { observer.disconnect(); cancelAnimationFrame(frame) }
+  }, [value])
+
+  return <span ref={ref}>{shown}</span>
+}
+
+function SectionHead({ kicker, title, children, center = false }) {
   return (
-    <div className="section-head">
+    <div className={`section-head ${center ? 'section-head-center' : ''}`} data-reveal>
       <span className="kicker">{kicker}</span>
       <h2>{title}</h2>
       {children && <p>{children}</p>}
@@ -111,16 +192,40 @@ function SectionHead({ kicker, title, children }) {
   )
 }
 
-function FeatureList({ items, columns = 1 }) {
+function ProductTour() {
+  const [active, setActive] = useState(tour[0].id)
+  const item = tour.find((t) => t.id === active)
+
   return (
-    <ul className={`feature-list ${columns === 2 ? 'feature-list-two' : ''}`}>
-      {items.map((item, i) => (
-        <li key={item.title} className={i % 2 ? 'dot-gold' : ''}>
-          <strong>{item.title}</strong>
-          <span>{item.copy}</span>
-        </li>
-      ))}
-    </ul>
+    <div className="tour" data-reveal>
+      <div className="tour-tabs" role="tablist" aria-label="Product features">
+        {tour.map((t) => (
+          <button key={t.id} role="tab" id={`tab-${t.id}`} aria-selected={t.id === active} aria-controls="tour-panel"
+            className={t.id === active ? 'is-active' : ''} onClick={() => setActive(t.id)}>
+            {t.tab}
+          </button>
+        ))}
+      </div>
+      <div className="tour-panel" id="tour-panel" role="tabpanel" aria-labelledby={`tab-${item.id}`} key={item.id}>
+        <div className="tour-copy">
+          <h3>{item.title}</h3>
+          <ul className="feature-list">
+            {item.features.map((f, i) => (
+              <li key={f.title} className={i % 2 ? 'dot-gold' : ''}><strong>{f.title}</strong><span>{f.copy}</span></li>
+            ))}
+          </ul>
+          {item.badge && <span className="status-badge">{item.badge}</span>}
+        </div>
+        <figure className={`tour-media tour-media-${item.media.kind}`}>
+          <div className="tour-media-frame">
+            {item.media.images.map((img) => (
+              <img key={img.src} src={`/media/${img.src}.webp`} alt={img.alt} />
+            ))}
+          </div>
+          {item.caption && <figcaption>{item.caption}</figcaption>}
+        </figure>
+      </div>
+    </div>
   )
 }
 
@@ -135,6 +240,7 @@ export default function App() {
   } = useStore()
 
   usePoseDetection(videoRef, enabled, setError)
+  useReveal()
 
   useEffect(() => {
     if (!sessionId) return
@@ -170,22 +276,24 @@ export default function App() {
     <div className="site-shell">
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Auralys home">
-          <img src="/media/wordmark-olive.webp" alt="Auralys" width="150" height="25" />
+          <img className="brand-mark" src="/media/auralys-mark.png" alt="" width="44" height="36" />
+          <img src="/media/wordmark-olive.webp" alt="Auralys" width="140" height="23" />
         </a>
         <nav className="nav-links" aria-label="Main navigation">
-          <a href="#solution">Product</a>
-          <a href="#app">App</a>
-          <a href="#lens">Lens</a>
-          <a href="#technology">Technology</a>
+          <a href="#problem">Problem</a>
+          <a href="#solution">Solution</a>
+          <a href="#product">Product</a>
+          <a href="#business">Business</a>
           <a href="#team">Team</a>
         </nav>
         <a className="button button-small" href="#studio">Try the live demo</a>
       </header>
 
       <main id="top">
-        <section className="hero">
+        <section className="hero section-wrap">
           <div className="hero-copy">
-            <h1>Move better.<br />Feel stronger.<br />Every day.</h1>
+            <span className="kicker">AI mobility coaching at home</span>
+            <h1>Move better.<br />Feel stronger.<br /><em>Every day.</em></h1>
             <p className="hero-lede">A mobility platform that sees how you move, finds what's holding you back, and coaches you at home.</p>
             <p className="hero-products"><strong>Auralys Range</strong> app <span>·</span> <strong>Auralys Lens</strong> TV camera</p>
             <div className="hero-actions">
@@ -193,130 +301,77 @@ export default function App() {
               <a className="text-link" href="#solution">See how it works</a>
             </div>
           </div>
-          <figure className="hero-media">
-            <img src="/media/hero-home-practice.webp" alt="A woman practising a low lunge at home in front of a TV, with the Auralys Lens camera on the cabinet below" width="1672" height="941" />
-            <figcaption>Concept image</figcaption>
-          </figure>
+          <div className="hero-stage">
+            <div className="hero-video">
+              <video autoPlay loop muted playsInline preload="metadata" poster="/media/classified-tree-pose-poster.jpg"
+                aria-label="Tree pose video with pose landmarks and live classifier confidence">
+                <source src="/media/classified-tree-pose.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <p className="hero-caption"><i /> Real classifier output · 33 landmarks per frame</p>
+          </div>
+        </section>
+
+        <section className="proof-strip" aria-label="Where Auralys is today">
+          <ul className="section-wrap">
+            {proofPoints.map((p, i) => (
+              <li key={p.label} data-reveal style={{ '--d': i }}><strong>{p.value}</strong><span>{p.label}</span></li>
+            ))}
+          </ul>
         </section>
 
         <section className="problem section-wrap" id="problem">
-          <SectionHead kicker="The problem" title={<>Stiff, sore and stuck:<br />mobility is quietly failing us</>} />
-          <div className="stat-group">
-            <span className="kicker kicker-olive">Worldwide</span>
-            <div className="stat-row">
-              {worldStats.map((s) => (
-                <div className="stat-block" key={s.value}><strong className={s.accent ? 'accent' : ''}>{s.value}</strong><span>{s.label}</span></div>
-              ))}
-            </div>
+          <SectionHead kicker="The problem" title={<>Stiff, sore and stuck: mobility is quietly failing us</>} />
+          <div className="stat-table">
+            {stats.map((group) => (
+              <div className="stat-line" key={group.region} data-reveal>
+                <span className="stat-region">{group.region}</span>
+                {group.items.map((s) => (
+                  <div className="stat-block" key={s.value}>
+                    <strong className={s.accent ? 'accent' : ''}><CountUp value={s.value} /></strong>
+                    <span>{s.label}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
-          <div className="stat-group stat-group-divided">
-            <span className="kicker">Hong Kong</span>
-            <div className="stat-row">
-              {hkStats.map((s) => (
-                <div className="stat-block" key={s.value}><strong className={s.accent ? 'accent' : ''}>{s.value}</strong><span>{s.label}</span></div>
-              ))}
-            </div>
-          </div>
-          <p className="sources">Sources: WHO MSK fact sheet; GBD 2021 LBP Collaborators, Lancet Rheumatol 2023; Dieleman et al., JAMA 2020; DH Population Health Survey 2014/15; HA KPI Report No. 71; HK clinic price lists 2026.</p>
-        </section>
 
-        <section className="unsolved section-wrap">
-          <SectionHead kicker="Why it isn't solved" title="Home practice fails without feedback" />
-          <div className="stat-row stat-row-two">
-            <div className="stat-block stat-block-large"><strong className="accent">Up to 70%</strong><span>don't stick to their home exercise programme</span></div>
-            <div className="stat-block stat-block-large"><strong>&lt; 25%</strong><span>still did their exercises correctly after 2 weeks on their own</span></div>
+          <div className="unsolved" data-reveal>
+            <div>
+              <span className="kicker kicker-sage">Why it isn't solved</span>
+              <h3>Home practice fails without feedback</h3>
+              <p>Better range of motion lifts performance everywhere: a deeper squat, an easier golf swing, a pain-free day at the desk, getting up off the floor at 70. But on their own, most people stop, or do it wrong.</p>
+            </div>
+            <div className="unsolved-stats">
+              <div><strong><CountUp value="Up to 70%" /></strong><span>don't stick to their home exercise programme</span></div>
+              <div><strong>&lt; <CountUp value="25%" /></strong><span>still did exercises correctly after 2 weeks alone</span></div>
+            </div>
           </div>
-          <div className="callout">
-            <h3>Mobility isn't just for athletes.</h3>
-            <p>Better range of motion lifts performance everywhere: a deeper squat in the gym, an easier golf swing, a pain-free day at the desk, carrying the shopping, getting up off the floor at 70.</p>
-          </div>
-          <p className="sources">Sources: Essery et al., Disabil Rehabil 2017 (systematic review); Faber et al., PeerJ 2015 (n=29).</p>
+          <p className="sources">Sources: WHO MSK fact sheet; GBD 2021 LBP Collaborators, Lancet Rheumatol 2023; Dieleman et al., JAMA 2020; DH Population Health Survey 2014/15; HA KPI Report No. 71; HK clinic price lists 2026; Essery et al., Disabil Rehabil 2017; Faber et al., PeerJ 2015 (n=29).</p>
         </section>
 
         <section className="solution section-wrap" id="solution">
-          <SectionHead kicker="Our solution" title="A mobility coach that sees you move" />
-          <div className="card-row">
-            {solution.map((card) => (
-              <article className="card" key={card.title}>
-                <span className="kicker">{card.kicker}</span>
-                <h3>{card.title}</h3>
-                <p>{card.copy}</p>
-              </article>
-            ))}
+          <figure className="solution-media" data-reveal>
+            <img src="/media/hero-home-practice.webp" alt="A woman practising a low lunge at home in front of a TV, with the Auralys Lens camera on the cabinet below" width="1672" height="941" loading="lazy" />
+            <figcaption>Concept image</figcaption>
+          </figure>
+          <div>
+            <SectionHead kicker="Our solution" title="A mobility coach that sees you move" />
+            <ol className="components">
+              {components.map((c, i) => (
+                <li key={c.title} data-reveal style={{ '--d': i }}>
+                  <b>{String(i + 1).padStart(2, '0')}</b>
+                  <div><span className="kicker">{c.kicker}</span><h3>{c.title}</h3><p>{c.copy}</p></div>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className="loop">
+          <ol className="loop" data-reveal>
             {loop.map((step, i) => (
-              <li key={step.title}><strong>{i + 1}&nbsp;&nbsp;{step.title}</strong><span>{step.copy}</span></li>
+              <li key={step.title}><b>{i + 1}</b><strong>{step.title}</strong><span>{step.copy}</span></li>
             ))}
           </ol>
           <p className="disclaimer">A mobility platform for at-home exercise: not a medical device, and not a replacement for a physio.</p>
-        </section>
-
-        <section className="split section-wrap" id="app">
-          <div className="phones">
-            <img src="/media/app-today.webp" alt="Range app today screen with a mobility score of 74 and today's session" width="640" height="1337" loading="lazy" />
-            <img src="/media/app-check.webp" alt="Mobility Check results showing measured joint ranges against healthy targets" width="640" height="1337" loading="lazy" />
-          </div>
-          <div>
-            <SectionHead kicker="The app" title="Your mobility, measured every day" />
-            <FeatureList items={appFeatures} />
-            <span className="status-badge">App in design · beta 2027</span>
-          </div>
-        </section>
-
-        <section className="split split-reverse section-wrap" id="body-focus">
-          <div>
-            <SectionHead kicker="Body focus" title="Choose exactly what you want to work on" />
-            <FeatureList items={focusFeatures} />
-          </div>
-          <div className="phones phones-single">
-            <img src="/media/app-body-focus.webp" alt="Body focus screen with a tappable body map and selected focus areas" width="640" height="1337" loading="lazy" />
-          </div>
-        </section>
-
-        <section className="tracking section-wrap" id="coaching">
-          <SectionHead kicker="Body tracking" title="Real-time coaching on your TV" />
-          <div className="tracking-grid">
-            <figure className="tv-frame">
-              <img src="/media/tv-session.webp" alt="Concept TV session screen tracking a low lunge with joint angles, form quality and a live cue" width="1600" height="900" loading="lazy" />
-              <figcaption>Concept render of the TV session screen.</figcaption>
-            </figure>
-            <FeatureList items={trackingFeatures} columns={2} />
-          </div>
-        </section>
-
-        <section className="technology section-wrap" id="technology">
-          <SectionHead kicker="Technology" title="How the model works today" />
-          <ol className="pipeline">
-            {pipeline.map((step) => (
-              <li key={step.title} className={step.filled ? 'filled' : ''}><strong>{step.title}</strong><span>{step.copy}</span></li>
-            ))}
-          </ol>
-          <div className="tech-grid">
-            <div className="stat-block stat-block-large">
-              <strong className="olive">90.7%</strong>
-              <span>pose recognition across our first 8 poses</span>
-            </div>
-            <div>
-              <span className="kicker">What's next</span>
-              <ul className="bullet-list">
-                {nextSteps.map((step) => <li key={step}>{step}</li>)}
-              </ul>
-            </div>
-          </div>
-          <p className="sources">90.7% is static-image recognition on 8 pose labels (MediaPipe landmarks + trained classifier); correction accuracy is not yet measured.</p>
-
-          <div className="demo-media">
-            <video autoPlay loop muted playsInline controls preload="metadata"
-              poster="/media/classified-tree-pose-poster.jpg"
-              aria-label="Tree pose video with pose landmarks and live classifier confidence">
-              <source src="/media/classified-tree-pose.mp4" type="video/mp4" />
-            </video>
-            <div className="demo-meta">
-              <span><i /> The classifier in motion</span>
-              <small>9 seconds · Tree pose · 33 landmarks per frame · real model output, lightly smoothed</small>
-            </div>
-          </div>
         </section>
 
         <section className="studio section-wrap" id="studio">
@@ -324,7 +379,7 @@ export default function App() {
             Pose tracking runs in your browser. Camera frames stay on your device; only body landmarks reach the classifier.
           </SectionHead>
 
-          <div className="practice-app">
+          <div className="practice-app" data-reveal>
             <div className="practice-stage-column">
               <div className="stage">
                 {enabled ? (
@@ -362,70 +417,85 @@ export default function App() {
           </div>
         </section>
 
-        <section className="split lens section-wrap" id="lens">
-          <figure className="lens-media">
-            <img src="/media/lens.webp" alt="Concept render of the Auralys Lens camera, a grey ribbed box with an olive camera module" width="1100" height="733" loading="lazy" />
-            <figcaption>Concept render · prototype planned Q1 2027</figcaption>
-          </figure>
-          <div>
-            <SectionHead kicker="The hardware" title="Auralys Lens: a camera that lives by your TV" />
-            <FeatureList items={lensFeatures} />
-          </div>
+        <section className="product section-wrap" id="product">
+          <SectionHead kicker="The product" title="One app, one camera, your TV" />
+          <ProductTour />
         </section>
 
-        <section className="audience section-wrap" id="who">
-          <SectionHead kicker="Who it's for" title="Start with home practice, then grow with partners" />
-          <div className="card-row phases">
-            {phases.map((phase) => (
-              <article className={`card phase ${phase.warm ? 'phase-warm' : ''}`} key={phase.title}>
-                <span className="kicker">{phase.when}</span>
-                <h3>{phase.title}</h3>
-                <p>{phase.copy}</p>
-              </article>
+        <section className="technology section-wrap" id="technology">
+          <div className="tech-intro">
+            <SectionHead kicker="Technology" title="How the model works today" />
+            <div className="tech-score" data-reveal>
+              <strong><CountUp value="90.7%" /></strong>
+              <span>pose recognition across our first 8 poses</span>
+            </div>
+          </div>
+          <ol className="pipeline" data-reveal>
+            {pipeline.map((step) => (
+              <li key={step.title} className={step.filled ? 'filled' : ''}><strong>{step.title}</strong><span>{step.copy}</span></li>
             ))}
+          </ol>
+          <div className="next-steps" data-reveal>
+            <span className="kicker">What's next</span>
+            <ul className="bullet-list">
+              {nextSteps.map((step) => <li key={step}>{step}</li>)}
+            </ul>
           </div>
-          <p className="note"><strong>Launch:</strong> direct to consumers in Hong Kong. No clinical partners needed to start; they join from Phase 2.</p>
+          <p className="sources">90.7% is static-image recognition on 8 pose labels (MediaPipe landmarks + trained classifier); correction accuracy is not yet measured. Demo clip by Kampus Production, Pexels.</p>
         </section>
 
-        <section className="pricing section-wrap" id="pricing">
-          <SectionHead kicker="Pricing" title="Priced like an app, not a clinic" />
-          <div className="card-row card-row-two">
-            <article className="card price-card">
-              <span className="rule" />
-              <span className="kicker kicker-olive">Subscription</span>
-              <h3>Auralys Range</h3>
-              <strong className="price">HK$98/mo</strong>
-              <p>or HK$980 a year</p>
-            </article>
-            <article className="card price-card">
-              <span className="rule rule-gold" />
-              <span className="kicker">Hardware</span>
-              <h3>Auralys Lens</h3>
-              <strong className="price">HK$2,500</strong>
-              <p>HK$2,000 early bird</p>
-            </article>
+        <section className="business section-wrap" id="business">
+          <SectionHead kicker="Business model" title="Priced like an app, not a clinic" />
+          <div className="business-grid">
+            <div data-reveal>
+              <div className="price-row">
+                <article className="price-card">
+                  <span className="kicker kicker-olive">Subscription</span>
+                  <h3>Auralys Range</h3>
+                  <strong className="price">HK$98<small>/mo</small></strong>
+                  <p>or HK$980 a year</p>
+                </article>
+                <article className="price-card price-card-gold">
+                  <span className="kicker">Hardware</span>
+                  <h3>Auralys Lens</h3>
+                  <strong className="price">HK$2,500</strong>
+                  <p>HK$2,000 early bird</p>
+                </article>
+              </div>
+              <div className="compare">
+                <div><span>One private physio session</span><strong>HK$850–1,500</strong></div>
+                <div className="compare-bar"><i style={{ width: '57%' }} /><em style={{ width: '43%' }} /></div>
+                <div><span>A full year of Range</span><strong>HK$980</strong></div>
+                <div className="compare-bar compare-bar-olive"><i style={{ width: '65%' }} /></div>
+              </div>
+              <p className="sources">Proposed prices, not launched offers.</p>
+            </div>
+            <div data-reveal style={{ '--d': 1 }}>
+              <span className="kicker kicker-olive">Who it's for</span>
+              <ol className="phases">
+                {phases.map((p) => (
+                  <li key={p.title}><span>{p.when}</span><strong>{p.title}</strong><p>{p.copy}</p></li>
+                ))}
+              </ol>
+              <p className="note"><strong>Launch:</strong> direct to consumers in Hong Kong. Clinical partners join from Phase 2.</p>
+            </div>
           </div>
-          <div className="callout callout-warm">
-            <p><strong>One private physio session costs HK$850–1,500.</strong> A year of Range costs HK$980.</p>
-          </div>
-          <p className="sources">Proposed prices, not launched offers.</p>
         </section>
 
         <section className="roadmap section-wrap" id="roadmap">
           <SectionHead kicker="Roadmap" title="From working model to partnerships" />
-          <ol className="timeline">
+          <ol className="timeline" data-reveal>
             {roadmap.map((item) => (
               <li key={item.when} className={item.later ? 'later' : ''}><strong>{item.when}</strong><span>{item.what}</span></li>
             ))}
           </ol>
-          <p className="note">Already built: live web demo · pose model (90.7% on 8 poses) · Lens CAD and compute platform chosen.</p>
         </section>
 
         <section className="team section-wrap" id="team">
           <SectionHead kicker="Founding team" title="Hardware, AI, growth and biomedical science" />
           <div className="team-grid">
-            {team.map((person) => (
-              <article key={person.name}>
+            {team.map((person, i) => (
+              <article key={person.name} data-reveal style={{ '--d': i }}>
                 <img src={`/media/${person.photo}.webp`} alt={person.name} width="160" height="160" loading="lazy" />
                 <h3>{person.name}</h3>
                 <span className="role">{person.role}</span>
@@ -443,7 +513,10 @@ export default function App() {
       </main>
 
       <footer className="site-footer section-wrap">
-        <img src="/media/wordmark-olive.webp" alt="Auralys" width="120" height="20" />
+        <a className="brand" href="#top" aria-label="Auralys home">
+          <img className="brand-mark" src="/media/auralys-mark.png" alt="" width="36" height="29" />
+          <img src="/media/wordmark-olive.webp" alt="Auralys" width="110" height="18" />
+        </a>
         <p>Auralys Range app · Auralys Lens TV camera · HKSTP 2026</p>
         <div className="footer-meta">
           <a href="https://www.pexels.com/video/8712742/" target="_blank" rel="noreferrer">Classifier demo video by Kampus Production · Pexels</a>
