@@ -13,7 +13,7 @@ const proofPoints = [
   { value: '90.7%', label: 'pose recognition on our first 8 poses' },
   { value: 'Live', label: 'web demo you can try on this page' },
   { value: 'On device', label: 'video never leaves your home' },
-  { value: 'Q1 2027', label: 'Lens prototype; CAD and compute chosen' },
+  { value: 'Q1 2027', label: 'Lens prototype; CAD through 14 iterations' },
 ]
 
 const stats = [
@@ -32,7 +32,7 @@ const stats = [
 const components = [
   { title: 'Auralys Lens', kicker: 'The camera', copy: 'Sits under your TV and tracks 33 points on your body while you move. All AI runs on the device.' },
   { title: 'Auralys Range', kicker: 'The app', copy: 'Your mobility score, a body map to pick focus areas, a 5-minute Mobility Check and your progress.' },
-  { title: 'Guided sessions', kicker: 'On your TV', copy: 'Short daily mobility routines with live form cues, rep counting and joint angles on screen.' },
+  { title: 'Live classes', kicker: 'On your TV', copy: 'Daily small-group classes, live or on demand. Lens scores every rep and cues your form mid-class.' },
 ]
 
 const loop = [
@@ -72,7 +72,7 @@ const tour = [
     id: 'lens', tab: 'Lens camera', title: 'A camera that lives by your TV', caption: 'Concept render · prototype planned Q1 2027',
     features: [
       { title: 'Plugs into your TV', copy: 'One HDMI cable. About 5 × 9 × 8 cm.' },
-      { title: 'Sees your whole body', copy: 'Wide-angle camera, works from 2 m.' },
+      { title: 'Onboard AI assistant', copy: 'Talk to it mid-session: “easier”, “skip”, “focus on my left hip”.' },
       { title: 'Private by design', copy: 'AI runs on the device. Sliding privacy cover.' },
       { title: 'Simple controls', copy: 'Start, pause and skip buttons on top.' },
     ],
@@ -100,16 +100,40 @@ const nextSteps = [
 const phases = [
   { when: 'Phase 1 · 2027', title: 'Home practice', copy: 'Desk workers, gym-goers, runners and golfers who want reliable mobility practice at home.' },
   { when: 'Phase 2 · 2028', title: 'Older adults', copy: 'Active ageing programmes with partner hospitals and physio clinics.' },
-  { when: 'Phase 3 · 2029', title: 'Injury recovery', copy: 'Guided rebuild movements at home, alongside clinician partners.' },
+  { when: 'Phase 3 · 2029', title: 'Injury recovery', copy: 'Guided rebuild movements at home, alongside clinician partners. Then Singapore and Taiwan.' },
 ]
 
 const roadmap = [
-  { when: 'Q4 2026', what: 'Mobility score v1; 50 user interviews' },
-  { when: 'Q1 2027', what: 'Lens prototype; Body focus and Mobility Check' },
-  { when: 'Q2 2027', what: 'Beta with home users; Kickstarter' },
-  { when: 'Q3 2027', what: 'Consumer launch in Hong Kong' },
+  { when: 'Q1 2027', what: 'Lens prototype; pose model to 30+ moves; 50 user interviews' },
+  { when: 'Q2 2027', what: 'Waitlist live; Range beta with 50 users' },
+  { when: 'Q3 2027', what: 'Kickstarter for Lens pre-orders; AI coach and live classes' },
+  { when: 'Q4 2027', what: 'Hong Kong launch; production firmware, first shipments' },
   { when: '2028', what: 'Hospital and physio partners for older adults', later: true },
-  { when: '2029', what: 'At-home injury recovery programmes', later: true },
+  { when: '2029', what: 'At-home injury recovery; Singapore and Taiwan', later: true },
+]
+
+const targets = [
+  { value: '1,000', label: 'waitlist sign-ups' },
+  { value: '100+', label: 'Lens pre-orders' },
+  { value: 'HK$200K', label: 'revenue by Q4 2027' },
+]
+
+const market = [
+  { region: 'Global', value: '619M', label: 'people with low back pain' },
+  { region: 'Asia-Pacific', value: 'US$3.1B', label: 'digital MSK care by 2030, from US$1.1B in 2024', accent: true },
+  { region: 'Hong Kong', value: '2.74M', label: 'people aged 65+ by 2046, up from 1.83M today' },
+]
+
+// 1 = yes, 0.5 = partly, 0 = no. Peloton ended Guide sales on 30 July 2025 (Peloton 10-K).
+const rivals = ['Auralys', 'Sword Health', 'Hinge Health', 'Kaia Health', 'FlexMSK (RaphAI)', 'Peloton Guide (sales ended)']
+const comparison = [
+  ['Camera pose tracking', [1, 0.5, 1, 1, 1, 1]],
+  ['Dedicated TV device, AI on board', [1, 0, 0, 0, 0, 1]],
+  ['Built for mobility and back pain', [1, 1, 1, 1, 1, 0]],
+  ['Adaptive AI coach', [1, 0.5, 0, 0.5, 0, 0]],
+  ['Live classes', [1, 0, 0, 0, 0, 1]],
+  ['Buy directly, no referral', [1, 0, 0, 0.5, 0, 0]],
+  ['Available in Hong Kong', [1, 0, 0, 0, 1, 0]],
 ]
 
 const team = [
@@ -281,6 +305,7 @@ export default function App() {
           <a href="#problem">Problem</a>
           <a href="#solution">Solution</a>
           <a href="#product">Product</a>
+          <a href="#market">Market</a>
           <a href="#business">Business</a>
           <a href="#team">Team</a>
         </nav>
@@ -439,8 +464,44 @@ export default function App() {
           <p className="sources">90.7% is static-image recognition on 8 pose labels (MediaPipe landmarks + trained classifier); correction accuracy is not yet measured. Classifier clip by Kampus Production, Pexels.</p>
         </section>
 
+        <section className="market section-wrap" id="market">
+          <SectionHead kicker="Market opportunity" title="Proven in the West. Early days in Asia." />
+          <div className="market-stats">
+            {market.map((m, i) => (
+              <div className="stat-block" key={m.region} data-reveal style={{ '--d': i }}>
+                <span className="stat-region">{m.region}</span>
+                <strong className={m.accent ? 'accent' : ''}><CountUp value={m.value} /></strong>
+                <span>{m.label}</span>
+              </div>
+            ))}
+          </div>
+          <p className="market-note" data-reveal>Hinge Health and Sword Health built billion-dollar digital MSK businesses in the US. In Hong Kong, the Hospital Authority uses AI rehab tools such as FlexMSK. Auralys brings a dedicated camera and live coaching to your home TV.</p>
+
+          <h3 className="compare-title">Sees, coaches and teaches, on your TV</h3>
+          <div className="compare-scroll" data-reveal>
+            <table className="compare-table">
+              <thead>
+                <tr><th scope="col">Feature</th>{rivals.map((r) => <th scope="col" key={r}>{r}</th>)}</tr>
+              </thead>
+              <tbody>
+                {comparison.map(([feature, marks]) => (
+                  <tr key={feature}>
+                    <th scope="row">{feature}</th>
+                    {marks.map((m, i) => (
+                      <td key={rivals[i]}>
+                        <i className={m === 1 ? 'mark-yes' : m ? 'mark-part' : 'mark-no'} aria-label={m === 1 ? 'Yes' : m ? 'Partly' : 'No'} />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="sources"><i className="mark-yes" /> Yes <i className="mark-part" /> Partly <i className="mark-no" /> No. Other Hong Kong players include GOFA and DRESIO. Sources: GBD 2021; Grand View Research APAC digital MSK (2024; other reports differ ~3×); C&amp;SD Population Projections 2022–2046; public product information, Nov 2026. Sword uses wearable motion sensors rather than a camera.</p>
+        </section>
+
         <section className="business section-wrap band band-warm" id="business">
-          <SectionHead kicker="Business model" title="Priced like an app, not a clinic" />
+          <SectionHead kicker="Business model" title="Hardware gets us in the home. Range keeps us there." />
           <div className="business-grid">
             <div data-reveal>
               <div className="price-row">
@@ -456,12 +517,11 @@ export default function App() {
                   <strong className="price">HK$2,500</strong>
                   <p>HK$2,000 early bird</p>
                 </article>
-              </div>
-              <div className="compare">
-                <div><span>One private physio session</span><strong>HK$850–1,500</strong></div>
-                <div className="compare-bar"><i style={{ width: '57%' }} /><em style={{ width: '43%' }} /></div>
-                <div><span>A full year of Range</span><strong>HK$980</strong></div>
-                <div className="compare-bar compare-bar-olive"><i style={{ width: '65%' }} /></div>
+                <article className="price-card price-card-wide">
+                  <div><span className="kicker kicker-olive">Partners · Phase 2</span><h3>Hospitals &amp; clinics</h3></div>
+                  <strong className="price">B2B</strong>
+                  <p>Active ageing and recovery programmes</p>
+                </article>
               </div>
               <p className="sources">Proposed prices, not launched offers.</p>
             </div>
@@ -484,6 +544,10 @@ export default function App() {
               <li key={item.when} className={item.later ? 'later' : ''}><strong>{item.when}</strong><span>{item.what}</span></li>
             ))}
           </ol>
+          <ul className="targets" data-reveal>
+            {targets.map((t) => <li key={t.label}><strong>{t.value}</strong><span>{t.label}</span></li>)}
+          </ul>
+          <p className="sources">2027 targets, proposed. Retention tracked by monthly renewals, not sign-ups.</p>
         </section>
 
         <section className="team section-wrap" id="team">
