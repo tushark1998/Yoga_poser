@@ -288,26 +288,24 @@ export default function App() {
       </header>
 
       <main id="top">
-        <section className="hero section-wrap">
-          <div className="hero-copy">
-            <span className="kicker">AI mobility coaching at home</span>
-            <h1>Move better.<br />Feel stronger.<br /><em>Every day.</em></h1>
-            <p className="hero-lede">A mobility platform that sees how you move, finds what's holding you back, and coaches you at home.</p>
-            <p className="hero-products"><strong>Auralys Range</strong> app <span>·</span> <strong>Auralys Lens</strong> TV camera</p>
-            <div className="hero-actions">
-              <a className="button" href="#studio">Try the live demo <span aria-hidden="true">→</span></a>
-              <a className="text-link" href="#solution">See how it works</a>
+        <section className="hero">
+          <video className="hero-bg" autoPlay loop muted playsInline preload="auto" aria-hidden="true" poster="/media/hero-classifier-poster.jpg">
+            <source src="/media/hero-classifier.mp4" type="video/mp4" />
+          </video>
+          <div className="hero-shade" />
+          <div className="hero-content section-wrap">
+            <div className="hero-copy">
+              <span className="kicker">AI mobility coaching at home</span>
+              <h1>Move better.<br />Feel stronger.<br /><em>Every day.</em></h1>
+              <p className="hero-lede">A mobility platform that sees how you move, finds what's holding you back, and coaches you at home.</p>
+              <p className="hero-products"><strong>Auralys Range</strong> app <span>·</span> <strong>Auralys Lens</strong> TV camera</p>
+              <div className="hero-actions">
+                <a className="button button-gold" href="#studio">Try the live demo <span aria-hidden="true">→</span></a>
+                <a className="text-link" href="#solution">See how it works</a>
+              </div>
             </div>
           </div>
-          <div className="hero-stage">
-            <div className="hero-video">
-              <video autoPlay loop muted playsInline preload="metadata" poster="/media/classified-tree-pose-olive-poster.jpg"
-                aria-label="Tree pose video with pose landmarks and live classifier confidence">
-                <source src="/media/classified-tree-pose-olive.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <p className="hero-caption"><i /> Real classifier output · 33 landmarks per frame</p>
-          </div>
+          <span className="live-pill hero-pill"><i /> Real classifier output · Tree pose · 33 landmarks</span>
         </section>
 
         <section className="proof-strip" aria-label="Where Auralys is today">
@@ -350,8 +348,7 @@ export default function App() {
 
         <section className="solution section-wrap" id="solution">
           <figure className="solution-media" data-reveal>
-            <img src="/media/hero-home-practice.webp" alt="A woman practising a low lunge at home in front of a TV, with the Auralys Lens camera on the cabinet below" width="1672" height="941" loading="lazy" />
-            <figcaption>Concept image</figcaption>
+            <img src="/media/home-yoga-tv.webp" alt="A woman holding a side plank on a yoga mat in a bright living room, with a wall-mounted TV behind her" width="1600" height="1068" loading="lazy" />
           </figure>
           <div>
             <SectionHead kicker="Our solution" title="A mobility coach that sees you move" />
@@ -372,7 +369,7 @@ export default function App() {
           <p className="disclaimer">A mobility platform for at-home exercise: not a medical device, and not a replacement for a physio.</p>
         </section>
 
-        <section className="studio section-wrap" id="studio">
+        <section className="studio section-wrap band band-dark" id="studio">
           <SectionHead kicker="Already built" title="Try the live web demo">
             Pose tracking runs in your browser. Camera frames stay on your device; only body landmarks reach the classifier.
           </SectionHead>
@@ -420,7 +417,7 @@ export default function App() {
           <ProductTour />
         </section>
 
-        <section className="technology section-wrap" id="technology">
+        <section className="technology section-wrap band band-sage" id="technology">
           <div className="tech-intro">
             <SectionHead kicker="Technology" title="How the model works today" />
             <div className="tech-score" data-reveal>
@@ -439,10 +436,10 @@ export default function App() {
               {nextSteps.map((step) => <li key={step}>{step}</li>)}
             </ul>
           </div>
-          <p className="sources">90.7% is static-image recognition on 8 pose labels (MediaPipe landmarks + trained classifier); correction accuracy is not yet measured. Demo clip by Kampus Production, Pexels.</p>
+          <p className="sources">90.7% is static-image recognition on 8 pose labels (MediaPipe landmarks + trained classifier); correction accuracy is not yet measured. Classifier clip by Kampus Production, Pexels.</p>
         </section>
 
-        <section className="business section-wrap" id="business">
+        <section className="business section-wrap band band-warm" id="business">
           <SectionHead kicker="Business model" title="Priced like an app, not a clinic" />
           <div className="business-grid">
             <div data-reveal>
@@ -517,6 +514,7 @@ export default function App() {
         </a>
         <p>Auralys Range app · Auralys Lens TV camera · HKSTP 2026</p>
         <div className="footer-meta">
+          <a href="https://www.pexels.com/photo/woman-practicing-yoga-near-tv-12603754/" target="_blank" rel="noreferrer">Home yoga photo by Atlantic Ambience · Pexels</a>
           <a href="https://www.pexels.com/video/8712742/" target="_blank" rel="noreferrer">Classifier demo video by Kampus Production · Pexels</a>
           <span>© 2026 Auralys</span>
         </div>

@@ -12,6 +12,10 @@
   --sage-pale: #edf0e3;
   --warm: #f8eed6;
   --cream: #fbfaf5;
+  --page: #f1efe6;
+  --band-sage: #e3e8d5;
+  --band-warm: #f2e8d0;
+  --band-dark: #2c3820;
   --muted: #6b6f62;
   --line: #e3e2d9;
   --white: #ffffff;
@@ -20,7 +24,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-body { margin: 0; font-family: var(--font); background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; }
+body { margin: 0; font-family: var(--font); background: var(--page); color: var(--ink); -webkit-font-smoothing: antialiased; }
 button, a { font: inherit; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; height: auto; }
@@ -40,7 +44,7 @@ p { text-wrap: pretty; }
 
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 20; height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.site-header::before { content: ''; position: absolute; inset: 0 -100vmax; z-index: -1; background: rgba(251, 250, 245, .9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(227, 226, 217, .7); }
+.site-header::before { content: ''; position: absolute; inset: 0 -100vmax; z-index: -1; background: rgba(241, 239, 230, .92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(227, 226, 217, .7); }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand img:last-child { width: 140px; }
 .brand-mark { width: 44px; }
@@ -55,22 +59,23 @@ p { text-wrap: pretty; }
 .text-link { font-size: 15px; font-weight: 700; color: var(--olive); border-bottom: 2px solid var(--sage); padding-bottom: 2px; }
 .text-link:hover { border-color: var(--olive); }
 
-/* Hero: the real classifier clip is the proof, with the app screen beside it. */
-.hero { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: 56px; min-height: min(640px, calc(100svh - 200px)); padding-block: 40px 64px; }
-.hero-copy { animation: rise .8s ease both; }
-.hero h1 { margin-top: 20px; font-size: clamp(44px, 5vw, 70px); line-height: 1.05; }
-.hero h1 em { font-style: normal; color: var(--olive); }
-.hero-lede { max-width: 480px; margin: 26px 0 0; color: var(--muted); font-size: 18px; line-height: 1.6; }
-.hero-products { margin: 22px 0 0; color: var(--muted); font-size: 15px; }
-.hero-products strong { color: var(--olive); }
+/* Hero: a full-width background video with the headline over a soft olive shade. */
+.hero { position: relative; display: flex; align-items: center; min-height: min(800px, calc(100svh - 76px)); overflow: hidden; color: var(--white); background: var(--ink); }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(31, 40, 21, .86) 0%, rgba(31, 40, 21, .62) 36%, rgba(31, 40, 21, .1) 68%), linear-gradient(0deg, rgba(37, 48, 26, .55), transparent 30%); }
+.hero-content { position: relative; z-index: 1; padding-block: 72px 96px; }
+.hero-copy { max-width: 560px; animation: rise .9s ease both; }
+.hero .kicker { color: var(--gold); }
+.hero h1 { margin-top: 20px; font-size: clamp(46px, 5.4vw, 76px); line-height: 1.04; }
+.hero h1 em { font-style: normal; color: var(--sage); }
+.hero-lede { max-width: 480px; margin: 26px 0 0; color: rgba(255, 255, 255, .86); font-size: 18px; line-height: 1.6; }
+.hero-products { margin: 22px 0 0; color: rgba(255, 255, 255, .72); font-size: 15px; }
+.hero-products strong { color: var(--white); }
 .hero-products span { margin-inline: 6px; }
 .hero-actions { display: flex; align-items: center; gap: 28px; margin-top: 36px; }
-/* The real classifier clip is the hero's proof that the technology works. */
-.hero-stage { animation: rise .9s .15s ease both; }
-.hero-video { overflow: hidden; border-radius: 22px; border-bottom: 6px solid var(--gold); background: var(--ink); box-shadow: var(--shadow); }
-.hero-video video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.hero-caption { display: flex; align-items: center; gap: 9px; margin: 16px 0 0; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
-.hero-caption i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); animation: pulse 1.8s ease-in-out infinite; }
+.hero .text-link { color: var(--white); border-color: rgba(213, 220, 193, .55); }
+.hero .text-link:hover { border-color: var(--white); }
+.hero-pill { position: absolute; z-index: 1; right: max(24px, calc((100vw - 1180px) / 2)); bottom: 28px; }
 
 /* Proof strip */
 .proof-strip { background: var(--ink); color: var(--white); }
@@ -79,6 +84,22 @@ p { text-wrap: pretty; }
 .proof-strip li:first-child { padding-left: 0; border-left: 0; }
 .proof-strip strong { display: block; color: var(--gold); font-size: 22px; }
 .proof-strip span { display: block; margin-top: 6px; color: var(--sage); font-size: 13px; line-height: 1.45; }
+
+/* Full-width colour bands break up the page. */
+section.band { padding-bottom: 110px; background: var(--band-bg); box-shadow: 0 0 0 100vmax var(--band-bg); clip-path: inset(0 -100vmax); }
+.band-sage { --band-bg: var(--band-sage); }
+.band-warm { --band-bg: var(--band-warm); }
+.band-dark { --band-bg: var(--band-dark); color: var(--white); }
+.band-dark .section-head h2 { color: var(--white); }
+.band-dark .section-head p { color: var(--sage); }
+.band-dark .kicker { color: var(--gold); }
+.band-dark .practice-app { color: var(--ink); }
+.band-sage .next-steps { background: rgba(255, 255, 255, .6); }
+.band-warm .compare { background: rgba(255, 255, 255, .55); }
+.band-warm .phases li::before { box-shadow: 0 0 0 5px var(--band-warm); }
+.band-sage .pipeline li:not(.filled) { border-color: transparent; }
+
+/* Classifier in motion (version B) */
 
 /* Shared section rhythm */
 .problem, .solution, .studio, .product, .technology, .business, .roadmap, .team { padding-block: 110px 0; }
@@ -110,9 +131,8 @@ p { text-wrap: pretty; }
 /* Solution */
 .solution { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px 64px; align-items: center; }
 .solution-media { position: relative; margin: 0; }
-.solution-media img { width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; object-position: 38% center; border-radius: 24px; box-shadow: var(--shadow); }
-.solution-media figcaption, .tour-media figcaption { margin-top: 12px; color: var(--muted); font-size: 12px; }
-.solution-media figcaption { position: absolute; left: 16px; bottom: 14px; margin: 0; padding: 6px 12px; border-radius: 999px; color: var(--white); background: rgba(37, 48, 26, .7); }
+.solution-media img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 80% center; border-radius: 24px; box-shadow: var(--shadow); }
+.tour-media figcaption { margin-top: 12px; color: var(--muted); font-size: 12px; }
 .components { display: grid; gap: 4px; margin: 32px 0 0; padding: 0; list-style: none; }
 .components li { display: grid; grid-template-columns: 46px 1fr; gap: 14px; padding: 20px 0; border-top: 1px solid var(--line); }
 .components li:first-child { border-top: 0; }
@@ -255,7 +275,7 @@ p { text-wrap: pretty; }
 .timeline { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin: 52px 0 0; padding: 0; list-style: none; }
 .timeline::before { content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: linear-gradient(90deg, var(--olive) 62%, var(--gold) 62%); }
 .timeline li { position: relative; padding-top: 38px; }
-.timeline li::before { content: ''; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--olive); box-shadow: 0 0 0 5px var(--cream); }
+.timeline li::before { content: ''; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--olive); box-shadow: 0 0 0 5px var(--page); }
 .timeline li.later::before { background: var(--gold); }
 .timeline strong { display: block; font-size: 16px; }
 .timeline span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.5; }
@@ -287,10 +307,8 @@ p { text-wrap: pretty; }
 @media (max-width: 1000px) {
   .nav-links { display: none; }
   /* Tablets and phone 'desktop site' mode keep the two-column hero so the copy has a partner on the right. */
-  .hero { gap: 32px; min-height: 0; padding-top: 36px; }
-  .hero h1 { font-size: clamp(36px, 4.6vw, 46px); }
-  .hero-lede { font-size: 16px; }
-  .hero-actions { flex-wrap: wrap; gap: 18px 24px; }
+  .hero { min-height: 640px; }
+  .hero-shade { background: linear-gradient(90deg, rgba(31, 40, 21, .86) 0%, rgba(31, 40, 21, .6) 55%, rgba(31, 40, 21, .25) 100%); }
   .proof-strip ul { grid-template-columns: 1fr 1fr; gap: 22px 0; }
   .proof-strip li:nth-child(3) { padding-left: 0; border-left: 0; }
   .stat-line { grid-template-columns: repeat(3, 1fr); }
@@ -309,19 +327,22 @@ p { text-wrap: pretty; }
   .team-grid { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
 }
 
-@media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; gap: 40px; }
-}
-
 @media (max-width: 700px) {
   .section-wrap, .site-header { width: calc(100% - 32px); }
   .site-header { height: 66px; }
   .site-header .button { display: none; }
   .brand img:last-child { width: 118px; }
   .brand-mark { width: 36px; }
+  /* Phones: the video becomes a band above the copy so the person is not hidden behind text. */
+  .hero { display: block; min-height: 0; }
+  .hero-bg { position: relative; display: block; height: 78vw; object-position: 72% center; }
+  .hero-shade { inset: 0 0 auto; height: 78vw; background: linear-gradient(0deg, var(--ink) 0%, transparent 45%); }
+  .hero-content { padding-block: 4px 52px; }
   .hero h1 { font-size: 42px; }
   .hero-lede { font-size: 16px; }
   .hero-actions { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .hero-pill { display: none; }
+  section.band { padding-bottom: 80px; }
   .proof-strip li { padding-inline: 14px; }
   .problem, .solution, .studio, .product, .technology, .business, .roadmap, .team { padding-top: 80px; }
   .stat-line { grid-template-columns: 1fr; gap: 22px; }
