@@ -126,7 +126,7 @@ const roadmap = [
 
 const team = [
   { name: 'Sanjeew Kanagaraj', role: 'Robotics & AI', from: 'ePropulsion · HKU', photo: 'team-sanjeew' },
-  { name: 'Tushar Kaistha', role: 'Software performance', from: 'Morgan Stanley · HKU', photo: 'team-tushar' },
+  { name: 'Tushar Kaistha', role: 'Software performance', from: 'Morgan Stanley · HKU', photo: 'team-tushar-wide' },
   { name: 'Angel Sung', role: 'Growth & marketing', from: 'Hang Seng · U of Toronto', photo: 'team-angel' },
   { name: 'Cindy Liu', role: 'Biomedical research', from: 'HKU Med · PhD', photo: 'team-cindy' },
 ]
